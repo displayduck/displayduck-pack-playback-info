@@ -310,8 +310,13 @@
   }
 }
 
-.playback-info .now-playing.now-playing-change {
-  animation: playback-pop-in 0.42s ease-out;
+.playback-info .now-playing {
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.playback-info .now-playing.is-leaving {
+  opacity: 0;
+  filter: blur(3px);
 }
 
 @keyframes playback-scroll-fade {
@@ -355,14 +360,3 @@
   }
 }
 
-@keyframes playback-pop-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}

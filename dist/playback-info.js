@@ -13,9 +13,9 @@ class re {
     }, self.addEventListener("message", this.handleMessage);
   }
   call(e, t) {
-    const r = ae(), o = { kind: "request", id: r, method: e, params: t };
-    return new Promise((s, d) => {
-      this.pending.set(r, { resolve: s, reject: d }), self.postMessage(o);
+    const r = ae(), s = { kind: "request", id: r, method: e, params: t };
+    return new Promise((n, d) => {
+      this.pending.set(r, { resolve: n, reject: d }), self.postMessage(s);
     });
   }
   emit(e, t) {
@@ -46,7 +46,7 @@ const z = () => (A || (A = new re()), A), ie = (a) => String(a ?? "").replaceAll
   } catch (t) {
     return L.has(a.source) || (L.add(a.source), console.warn(`[DisplayDuck] Template expression failed: {{ ${a.source} }}`, t)), "";
   }
-}, R = (a, e) => {
+}, C = (a, e) => {
   let t = "";
   for (const r of a) {
     if (r.type === "text") {
@@ -58,18 +58,18 @@ const z = () => (A || (A = new re()), A), ie = (a) => String(a ?? "").replaceAll
       continue;
     }
     if (r.type === "if") {
-      I(r, e) && (t += R(r.children, e));
+      I(r, e) && (t += C(r.children, e));
       continue;
     }
-    const o = I(r, e);
-    if (Array.isArray(o))
-      for (const s of o) {
+    const s = I(r, e);
+    if (Array.isArray(s))
+      for (const n of s) {
         const d = Object.create(e);
-        d.__item = s, t += R(r.children, d);
+        d.__item = n, t += C(r.children, d);
       }
   }
   return t;
-}, oe = (a, e) => R(a, e), ne = (a) => {
+}, se = (a, e) => C(a, e), oe = (a) => {
   if (typeof a != "function")
     return !1;
   const e = a;
@@ -77,16 +77,16 @@ const z = () => (A || (A = new re()), A), ie = (a) => String(a ?? "").replaceAll
 }, U = (a) => {
   let e = a;
   const t = /* @__PURE__ */ new Set(), r = (() => e);
-  return r._isSignal = !0, r.set = (o) => {
-    if (!Object.is(e, o)) {
-      e = o;
-      for (const s of t)
-        s(e);
+  return r._isSignal = !0, r.set = (s) => {
+    if (!Object.is(e, s)) {
+      e = s;
+      for (const n of t)
+        n(e);
     }
-  }, r.update = (o) => {
-    r.set(o(e));
-  }, r.subscribe = (o) => (t.add(o), () => t.delete(o)), r;
-}, se = /* @__PURE__ */ new Set([
+  }, r.update = (s) => {
+    r.set(s(e));
+  }, r.subscribe = (s) => (t.add(s), () => t.delete(s)), r;
+}, ne = /* @__PURE__ */ new Set([
   // Worker/message-channel plumbing the RPC layer itself needs.
   "self",
   "postMessage",
@@ -189,7 +189,7 @@ const z = () => (A || (A = new re()), A), ie = (a) => String(a ?? "").replaceAll
 ]), le = () => {
   const a = self;
   for (const e of Object.getOwnPropertyNames(a))
-    if (!se.has(e))
+    if (!ne.has(e))
       try {
         delete a[e];
       } catch {
@@ -199,8 +199,8 @@ le();
 const ce = (a, e) => {
   const t = [];
   for (const r of Object.keys(a)) {
-    const o = a[r];
-    ne(o) && t.push(o.subscribe(() => e()));
+    const s = a[r];
+    oe(s) && t.push(s.subscribe(() => e()));
   }
   return () => {
     for (const r of t)
@@ -214,23 +214,23 @@ const ce = (a, e) => {
         return;
       if (r in t)
         return t[r];
-      const o = a[r];
-      return typeof o == "function" ? o.bind(a) : o;
+      const s = a[r];
+      return typeof s == "function" ? s.bind(a) : s;
     },
     has(t, r) {
       return typeof r != "string" ? !1 : r in t || r in a;
     }
   }
-), q = "{{ASSETS}}", pe = /\{\{pack-install-path\}\}\/([^"')\s]+)/g, W = (a, e) => {
+), _ = "{{ASSETS}}", pe = /\{\{pack-install-path\}\}\/([^"')\s]+)/g, W = (a, e) => {
   const t = e.trim().replace(/^\.\/+/, "").replace(/^\/+/, "");
   return !a || !t ? e : `${a.replace(/\/+$/, "")}/${t}`;
-}, _ = (a, e) => {
+}, q = (a, e) => {
   if (!e)
     return a;
   let t = a;
-  return t.includes(q) && (t = t.replaceAll(q, e)), t.replace(pe, (r, o) => W(e, o));
+  return t.includes(_) && (t = t.replaceAll(_, e)), t.replace(pe, (r, s) => W(e, s));
 };
-class ue {
+class he {
   constructor(e, t) {
     this.rpc = e, this.selector = t;
   }
@@ -259,7 +259,7 @@ class ue {
     return this.rpc.call("dom.getRect", { selector: this.selector });
   }
 }
-let he = class {
+let ue = class {
   get config() {
     return this._getConfig();
   }
@@ -287,43 +287,43 @@ let he = class {
 };
 const ye = (a, e) => {
   const t = z();
-  let r = null, o = {}, s = {}, d = "", u = [], b = [], h = !1, m = !1, v = () => {
+  let r = null, s = {}, n = {}, d = "", h = [], b = [], u = !1, m = !1, v = () => {
   };
   const x = /* @__PURE__ */ new Map();
-  let N = null;
-  const j = (i, n, l) => {
+  let E = null;
+  const j = (i, o, c) => {
     let p = x.get(i);
     p || (p = /* @__PURE__ */ new Map(), x.set(i, p));
-    let y = p.get(n);
-    return y || (y = /* @__PURE__ */ new Set(), p.set(n, y), t.emit("on.register", { eventName: i, selector: n })), y.add(l), N ??= t.subscribe("dom-event", (T) => {
-      const g = T, k = x.get(g.eventName)?.get(g.selector);
+    let y = p.get(o);
+    return y || (y = /* @__PURE__ */ new Set(), p.set(o, y), t.emit("on.register", { eventName: i, selector: o })), y.add(c), E ??= t.subscribe("dom-event", (T) => {
+      const f = T, k = x.get(f.eventName)?.get(f.selector);
       if (k)
         for (const te of [...k])
-          te(g);
+          te(f);
     }), () => {
-      y?.delete(l);
+      y?.delete(c);
     };
   }, P = /* @__PURE__ */ new Set();
-  let E = null;
-  const V = (i) => (P.add(i), E ??= t.subscribe("resize", (n) => {
-    const l = n;
+  let N = null;
+  const V = (i) => (P.add(i), N ??= t.subscribe("resize", (o) => {
+    const c = o;
     for (const p of [...P])
-      p(l);
+      p(c);
   }), () => {
     P.delete(i);
   }), $ = {
     fetch: (i) => t.call("network.fetch", { url: i }),
     fetchAsDataUrl: (i) => t.call("network.fetchAsDataUrl", { url: i }),
     checkIframeEmbeddable: (i) => t.call("app.checkIframeEmbeddable", { url: i }),
-    request: (i, n) => t.call("network.request", {
+    request: (i, o) => t.call("network.request", {
       url: i,
-      method: n?.method ?? "GET",
-      headers: n?.headers,
-      body: n?.body
+      method: o?.method ?? "GET",
+      headers: o?.headers,
+      body: o?.body
     })
   }, B = {
     get: (i) => t.call("storage.get", { key: i }),
-    set: (i, n) => t.call("storage.set", { key: i, value: n }),
+    set: (i, o) => t.call("storage.set", { key: i, value: o }),
     remove: (i) => t.call("storage.remove", { key: i })
   }, S = /* @__PURE__ */ new Map();
   let D = null;
@@ -332,32 +332,32 @@ const ye = (a, e) => {
     stop: () => t.call("media.stop"),
     setVolume: (i) => t.call("media.setVolume", { volume: i }),
     setMuted: (i) => t.call("media.setMuted", { muted: i }),
-    on: (i, n) => {
-      let l = S.get(i);
-      return l || (l = /* @__PURE__ */ new Set(), S.set(i, l)), l.add(n), D ??= t.subscribe("media-event", (p) => {
-        const { eventName: y, detail: T } = p, g = S.get(y);
-        if (g)
-          for (const k of [...g])
+    on: (i, o) => {
+      let c = S.get(i);
+      return c || (c = /* @__PURE__ */ new Set(), S.set(i, c)), c.add(o), D ??= t.subscribe("media-event", (p) => {
+        const { eventName: y, detail: T } = p, f = S.get(y);
+        if (f)
+          for (const k of [...f])
             k(T);
       }), () => {
-        l?.delete(n);
+        c?.delete(o);
       };
     }
   }, G = {
     listDevices: (i) => t.call("audio.listDevices", { vendor: i }),
-    setVolume: (i, n, l) => t.call("audio.setVolume", { vendor: i, deviceId: n, volumePercent: l }),
-    setMuted: (i, n, l) => t.call("audio.setMuted", { vendor: i, deviceId: n, muted: l })
+    setVolume: (i, o, c) => t.call("audio.setVolume", { vendor: i, deviceId: o, volumePercent: c }),
+    setMuted: (i, o, c) => t.call("audio.setMuted", { vendor: i, deviceId: o, muted: c })
   };
-  let H = null, f = null;
+  let H = null, g = null;
   const J = {
-    subscribe: (i, n) => (f = n, H ??= t.subscribe("metrics-update", (l) => {
-      f?.(l);
+    subscribe: (i, o) => (g = o, H ??= t.subscribe("metrics-update", (c) => {
+      g?.(c);
     }), t.call("metrics.subscribe", { intervalMs: i }), () => {
-      f = null, t.call("metrics.unsubscribe").catch(() => {
+      g = null, t.call("metrics.unsubscribe").catch(() => {
       });
     })
   }, X = {
-    has: (i) => u.includes(i),
+    has: (i) => h.includes(i),
     get requested() {
       return b;
     }
@@ -368,22 +368,22 @@ const ye = (a, e) => {
     isViewFocused: () => t.call("app.isViewFocused"),
     switchView: (i) => t.call("app.switchView", { viewNumber: i })
   }, Y = {
-    query: (i) => new ue(t, i)
+    query: (i) => new he(t, i)
   }, Z = {
     resolve: (i) => W(d, i)
   }, M = () => {
-    if (h = !1, !r || m)
+    if (u = !1, !r || m)
       return;
-    const i = de(r, o), n = _(oe(e.template, i), d), l = _(e.styles, d);
-    t.emit("render", { html: n, styles: l }), r.afterRender?.();
+    const i = de(r, s), o = q(se(e.template, i), d), c = q(e.styles, d);
+    t.emit("render", { html: o, styles: c }), r.afterRender?.();
   }, ee = () => {
-    h || m || (h = !0, queueMicrotask(() => {
-      !m && h && M();
+    u || m || (u = !0, queueMicrotask(() => {
+      !m && u && M();
     }));
   };
   t.subscribe("init", (i) => {
-    const n = i;
-    o = n.payload ?? {}, s = n.config ?? {}, d = n.assetsBaseUrl ?? "", u = n.grantedPermissions ?? [], b = n.requestedPermissions ?? [], r = new a(), r._attach({
+    const o = i;
+    s = o.payload ?? {}, n = o.config ?? {}, d = o.assetsBaseUrl ?? "", h = o.grantedPermissions ?? [], b = o.requestedPermissions ?? [], r = new a(), r._attach({
       dom: Y,
       assets: Z,
       network: $,
@@ -393,22 +393,22 @@ const ye = (a, e) => {
       storage: B,
       permissions: X,
       app: Q,
-      getConfig: () => s,
-      getPayload: () => o,
+      getConfig: () => n,
+      getPayload: () => s,
       onRegister: j,
       onResizeRegister: V
     }), v = ce(r, ee), r.onInit?.(), M();
   }), t.subscribe("payload-update", (i) => {
-    const n = i;
-    o = n.payload ?? {}, s = n.config ?? {}, r?.onUpdate?.(o), M();
+    const o = i;
+    s = o.payload ?? {}, n = o.config ?? {}, r?.onUpdate?.(s), M();
   }), t.subscribe("destroy", () => {
-    m = !0, h = !1, v(), N?.(), E?.(), D?.(), H?.(), f && (f = null, t.call("metrics.unsubscribe").catch(() => {
+    m = !0, u = !1, v(), E?.(), N?.(), D?.(), H?.(), g && (g = null, t.call("metrics.unsubscribe").catch(() => {
     })), r?.onDestroy?.();
   }), t.emit("ready");
 }, me = async () => {
   const a = await z().call("media.getNowPlaying");
   return F(a);
-}, ge = (a) => z().subscribe("now-playing", (e) => {
+}, fe = (a) => z().subscribe("now-playing", (e) => {
   a(F(e));
 }), F = (a) => {
   if (!a)
@@ -416,14 +416,14 @@ const ye = (a, e) => {
       metadata: null,
       playback: null
     };
-  const e = Number.isFinite(a.duration) ? a.duration ?? void 0 : void 0, t = fe(a.status), r = {
+  const e = Number.isFinite(a.duration) ? a.duration ?? void 0 : void 0, t = ge(a.status), r = {
     title: a.title,
     artist: typeof a.artist == "string" ? a.artist : void 0,
     album: typeof a.album == "string" ? a.album : void 0,
     artworkUrl: typeof a.artworkUrl == "string" ? a.artworkUrl : void 0,
     artworkData: typeof a.artworkData == "string" ? a.artworkData : void 0,
     duration: e
-  }, o = Number.isFinite(a.playbackRate) && a.playbackRate != null ? a.playbackRate : t === "playing" ? 1 : 0, s = !Number.isFinite(e) || (e ?? 0) <= 0, d = a.canSeek === !1, u = a.isLivestream === !0, b = /(chrome|msedge|firefox|brave|opera|vivaldi|arc)/i.test(a.app ?? ""), h = /\blive\b|🔴|\[live\]|\(live\)/i.test(a.title ?? ""), m = (e ?? 0) >= 10800, v = b && t === "playing" && (h || m);
+  }, s = Number.isFinite(a.playbackRate) && a.playbackRate != null ? a.playbackRate : t === "playing" ? 1 : 0, n = !Number.isFinite(e) || (e ?? 0) <= 0, d = a.canSeek === !1, h = a.isLivestream === !0, b = /(chrome|msedge|firefox|brave|opera|vivaldi|arc)/i.test(a.app ?? ""), u = /\blive\b|🔴|\[live\]|\(live\)/i.test(a.title ?? ""), m = (e ?? 0) >= 10800, v = b && t === "playing" && (u || m);
   return {
     app: typeof a.app == "string" ? a.app : void 0,
     metadata: r,
@@ -432,8 +432,8 @@ const ye = (a, e) => {
       position: Number.isFinite(a.elapsedTime) && a.elapsedTime != null ? a.elapsedTime : 0,
       shuffle: !1,
       repeatMode: "none",
-      playbackRate: o,
-      isLivestream: u || s || d || v,
+      playbackRate: s,
+      isLivestream: h || n || d || v,
       canNext: a.canNext ?? void 0,
       canPrevious: a.canPrevious ?? void 0,
       canPlay: a.canPlay ?? void 0,
@@ -441,7 +441,7 @@ const ye = (a, e) => {
       canSeek: a.canSeek ?? void 0
     }
   };
-}, fe = (a) => {
+}, ge = (a) => {
   switch ((a ?? "").toLowerCase()) {
     case "playing":
       return "playing";
@@ -450,7 +450,7 @@ const ye = (a, e) => {
     default:
       return "paused";
   }
-}, C = () => ({
+}, R = () => ({
   metadata: null,
   playback: null
 }), w = (a) => ({
@@ -458,9 +458,9 @@ const ye = (a, e) => {
   metadata: a.metadata ? { ...a.metadata } : null,
   playback: a.playback ? { ...a.playback } : null
 });
-let be = class extends he {
+let be = class extends ue {
   constructor() {
-    super(...arguments), this.currentMedia = C(), this.unsubscribeNowPlaying = null, this.unsubscribeResize = null, this.tickerId = null, this.animationTimeoutId = null, this.inactiveHideTimerId = null, this.pendingInactiveMedia = null, this.lastNowPlayingKey = "", this.lastTickAt = 0, this.playbackAnchorAtMs = 0, this.playbackAnchorPosition = 0, this.pendingNowPlayingAnimation = !1, this.inactiveHideDelayMs = 5e3, this.verticalLayoutTolerancePx = 2, this.mediaState = U(C()), this.playerStyleClassState = U("horizontal-player");
+    super(...arguments), this.currentMedia = R(), this.unsubscribeNowPlaying = null, this.unsubscribeResize = null, this.tickerId = null, this.swapTimerId = null, this.inactiveHideTimerId = null, this.pendingInactiveMedia = null, this.lastNowPlayingKey = "", this.lastTickAt = 0, this.playbackAnchorAtMs = 0, this.playbackAnchorPosition = 0, this.entering = !1, this.hasRendered = !1, this.fadeMs = 250, this.inactiveHideDelayMs = 5e3, this.verticalLayoutTolerancePx = 2, this.mediaState = U(R()), this.playerStyleClassState = U("horizontal-player");
   }
   onInit() {
     this.unsubscribeResize = this.onResize((e) => {
@@ -471,10 +471,13 @@ let be = class extends he {
     this.checkTextOverflow(), this.updateProgressElement();
   }
   afterRender() {
-    this.updateProgressElement(), this.applyNowPlayingAnimation(), this.checkTextOverflow();
+    this.updateProgressElement(), this.hasRendered = !0, this.entering && this.fadeIn(), this.checkTextOverflow();
   }
   onDestroy() {
-    this.unsubscribeNowPlaying && (this.unsubscribeNowPlaying(), this.unsubscribeNowPlaying = null), this.unsubscribeResize && (this.unsubscribeResize(), this.unsubscribeResize = null), this.tickerId && (clearInterval(this.tickerId), this.tickerId = null), this.animationTimeoutId && (clearTimeout(this.animationTimeoutId), this.animationTimeoutId = null), this.inactiveHideTimerId && (clearTimeout(this.inactiveHideTimerId), this.inactiveHideTimerId = null);
+    this.unsubscribeNowPlaying && (this.unsubscribeNowPlaying(), this.unsubscribeNowPlaying = null), this.unsubscribeResize && (this.unsubscribeResize(), this.unsubscribeResize = null), this.tickerId && (clearInterval(this.tickerId), this.tickerId = null), this.swapTimerId && (clearTimeout(this.swapTimerId), this.swapTimerId = null), this.inactiveHideTimerId && (clearTimeout(this.inactiveHideTimerId), this.inactiveHideTimerId = null);
+  }
+  isEntering() {
+    return this.entering;
   }
   showWidget() {
     return !this.autoHide() || this.hasMetadata();
@@ -555,7 +558,7 @@ let be = class extends he {
   }
   async initializeMedia() {
     try {
-      this.applyMedia(await me()), this.unsubscribeNowPlaying = ge((e) => {
+      this.applyMedia(await me()), this.unsubscribeNowPlaying = fe((e) => {
         this.applyMedia(e);
       });
     } catch (e) {
@@ -568,21 +571,21 @@ let be = class extends he {
       return;
     }
     this.inactiveHideTimerId && (clearTimeout(this.inactiveHideTimerId), this.inactiveHideTimerId = null), this.pendingInactiveMedia = null, e = this.keepTrackArtwork(e);
-    const t = this.buildNowPlayingKey(e);
-    t !== this.lastNowPlayingKey && (this.lastNowPlayingKey = t, t && (this.pendingNowPlayingAnimation = !0));
-    const o = performance.now(), s = e.playback;
-    if (s) {
-      const d = Number.isFinite(s.position) ? s.position : 0, u = this.clampPositionToDuration(d, e);
+    const t = this.buildNowPlayingKey(e), r = t !== this.lastNowPlayingKey;
+    r && (this.lastNowPlayingKey = t);
+    const s = performance.now(), n = e.playback;
+    if (n) {
+      const d = Number.isFinite(n.position) ? n.position : 0, h = this.clampPositionToDuration(d, e);
       e = {
         ...e,
         playback: {
-          ...s,
-          position: u
+          ...n,
+          position: h
         }
-      }, this.playbackAnchorAtMs = o, this.playbackAnchorPosition = u;
+      }, this.playbackAnchorAtMs = s, this.playbackAnchorPosition = h;
     } else
-      this.playbackAnchorAtMs = o, this.playbackAnchorPosition = 0;
-    this.currentMedia = w(e), this.syncMediaState(), this.updateProgressElement();
+      this.playbackAnchorAtMs = s, this.playbackAnchorPosition = 0;
+    this.currentMedia = w(e), r && this.hasRendered ? this.crossfade() : this.swapTimerId || this.syncMediaState(), this.updateProgressElement();
   }
   scheduleInactiveHide(e) {
     if (this.pendingInactiveMedia = e, !this.currentMedia.metadata) {
@@ -590,7 +593,7 @@ let be = class extends he {
       return;
     }
     this.inactiveHideTimerId || (this.inactiveHideTimerId = setTimeout(() => {
-      this.inactiveHideTimerId = null, this.lastNowPlayingKey = "", this.playbackAnchorAtMs = performance.now(), this.playbackAnchorPosition = 0, this.currentMedia = w(this.pendingInactiveMedia ?? C()), this.pendingInactiveMedia = null, this.syncMediaState(), this.updateProgressElement();
+      this.inactiveHideTimerId = null, this.lastNowPlayingKey = "", this.playbackAnchorAtMs = performance.now(), this.playbackAnchorPosition = 0, this.currentMedia = w(this.pendingInactiveMedia ?? R()), this.pendingInactiveMedia = null, this.syncMediaState(), this.updateProgressElement();
     }, this.inactiveHideDelayMs));
   }
   startProgressTicker(e = 250) {
@@ -608,12 +611,12 @@ let be = class extends he {
     const r = this.derivedPosition(performance.now(), this.currentMedia);
     if (r == null)
       return;
-    const o = this.clampPositionToDuration(r, this.currentMedia);
-    Math.abs(o - t.position) < 0.05 || (this.currentMedia = {
+    const s = this.clampPositionToDuration(r, this.currentMedia);
+    Math.abs(s - t.position) < 0.05 || (this.currentMedia = {
       ...this.currentMedia,
       playback: {
         ...t,
-        position: o
+        position: s
       }
     }, this.updateProgressElement());
   }
@@ -621,17 +624,17 @@ let be = class extends he {
     const r = t.playback;
     if (!r)
       return null;
-    const o = r.playbackRate ?? 0;
-    if (o <= 0)
+    const s = r.playbackRate ?? 0;
+    if (s <= 0)
       return r.position ?? 0;
     if (this.playbackAnchorAtMs <= 0)
       return this.playbackAnchorAtMs = e, this.playbackAnchorPosition = r.position ?? 0, this.playbackAnchorPosition;
-    const s = (e - this.playbackAnchorAtMs) / 1e3;
-    return !Number.isFinite(s) || s < 0 ? r.position ?? 0 : (this.playbackAnchorPosition ?? 0) + s * o;
+    const n = (e - this.playbackAnchorAtMs) / 1e3;
+    return !Number.isFinite(n) || n < 0 ? r.position ?? 0 : (this.playbackAnchorPosition ?? 0) + n * s;
   }
   clampPositionToDuration(e, t) {
-    const r = Number.isFinite(e) ? Math.max(0, e) : 0, o = t.metadata?.duration ?? 0;
-    return Number.isFinite(o) && o > 0 ? Math.min(o, r) : r;
+    const r = Number.isFinite(e) ? Math.max(0, e) : 0, s = t.metadata?.duration ?? 0;
+    return Number.isFinite(s) && s > 0 ? Math.min(s, r) : r;
   }
   buildNowPlayingKey(e) {
     const t = e.metadata;
@@ -657,14 +660,16 @@ let be = class extends he {
     const r = this.orientation();
     return r === "horizontal" ? "horizontal-player" : r === "vertical" ? "vertical-player" : e - t > this.verticalLayoutTolerancePx ? "horizontal-player" : "vertical-player";
   }
-  applyNowPlayingAnimation() {
-    if (!this.pendingNowPlayingAnimation)
-      return;
-    this.pendingNowPlayingAnimation = !1, this.dom.query('[data-role="now-playing"]').removeClass("now-playing-change"), this.animationTimeoutId && clearTimeout(this.animationTimeoutId), this.animationTimeoutId = setTimeout(() => {
-      this.dom.query('[data-role="now-playing"]').addClass("now-playing-change"), this.animationTimeoutId = setTimeout(() => {
-        this.dom.query('[data-role="now-playing"]').removeClass("now-playing-change"), this.animationTimeoutId = null;
-      }, 420);
-    }, 20);
+  // Fade the current track out, swap the data, then fade the new one in.
+  crossfade() {
+    this.swapTimerId && clearTimeout(this.swapTimerId), this.dom.query('[data-role="now-playing"]').addClass("is-leaving"), this.swapTimerId = setTimeout(() => {
+      this.swapTimerId = null, this.entering = !0, this.syncMediaState() || this.fadeIn();
+    }, this.fadeMs);
+  }
+  fadeIn() {
+    setTimeout(() => {
+      this.entering = !1, this.dom.query('[data-role="now-playing"]').removeClass("is-leaving");
+    }, 30);
   }
   async checkTextOverflow() {
     await Promise.all([
@@ -677,10 +682,10 @@ let be = class extends he {
       this.dom.query(e).removeClass("scrolling");
       return;
     }
-    const r = await this.dom.query(e).getRect(), o = r.scrollWidth > r.clientWidth;
-    this.dom.query(e).toggleClass("scrolling", o), this.dom.query(`${e} span`).setStyle(
+    const r = await this.dom.query(e).getRect(), s = r.scrollWidth > r.clientWidth;
+    this.dom.query(e).toggleClass("scrolling", s), this.dom.query(`${e} span`).setStyle(
       "--scroll-amount",
-      o ? `${r.clientWidth - r.scrollWidth}px` : "0px"
+      s ? `${r.clientWidth - r.scrollWidth}px` : "0px"
     );
   }
   updateProgressElement() {
@@ -688,30 +693,34 @@ let be = class extends he {
   }
   syncMediaState() {
     const e = this.mediaState();
-    this.isRenderableMediaEqual(e, this.currentMedia) || this.mediaState.set(w(this.currentMedia));
+    return this.isRenderableMediaEqual(e, this.currentMedia) ? !1 : (this.mediaState.set(w(this.currentMedia)), !0);
   }
   isRenderableMediaEqual(e, t) {
-    const r = e.metadata, o = t.metadata;
-    return !r && !o ? !0 : !r || !o ? !1 : (e.app ?? "") === (t.app ?? "") && r.title === o.title && (r.artist ?? "") === (o.artist ?? "") && (r.album ?? "") === (o.album ?? "") && (r.artworkUrl ?? "") === (o.artworkUrl ?? "") && (r.artworkData ?? "") === (o.artworkData ?? "") && (r.duration ?? 0) === (o.duration ?? 0) && !!e.playback?.isLivestream == !!t.playback?.isLivestream;
+    const r = e.metadata, s = t.metadata;
+    return !r && !s ? !0 : !r || !s ? !1 : (e.app ?? "") === (t.app ?? "") && r.title === s.title && (r.artist ?? "") === (s.artist ?? "") && (r.album ?? "") === (s.album ?? "") && (r.artworkUrl ?? "") === (s.artworkUrl ?? "") && (r.artworkData ?? "") === (s.artworkData ?? "") && (r.duration ?? 0) === (s.duration ?? 0) && !!e.playback?.isLivestream == !!t.playback?.isLivestream;
   }
 };
-const c = (a, e) => e in a ? a : globalThis, ve = [
-  { type: "if", source: "showWidget()", run: (a) => c(a, "showWidget").showWidget(), children: [
+const l = (a, e) => e in a ? a : globalThis, ve = [
+  { type: "if", source: "showWidget()", run: (a) => l(a, "showWidget").showWidget(), children: [
     { type: "text", value: `
   <div class="` },
-    { type: "expr", source: "playerClass()", run: (a) => c(a, "playerClass").playerClass() },
+    { type: "expr", source: "playerClass()", run: (a) => l(a, "playerClass").playerClass() },
     { type: "text", value: `">
-    <div data-role="now-playing" class="now-playing">
+    <div data-role="now-playing" class="now-playing` },
+    { type: "if", source: "isEntering()", run: (a) => l(a, "isEntering").isEntering(), children: [
+      { type: "text", value: " is-leaving" }
+    ] },
+    { type: "text", value: `">
       ` },
-    { type: "if", source: "showCover()", run: (a) => c(a, "showCover").showCover(), children: [
+    { type: "if", source: "showCover()", run: (a) => l(a, "showCover").showCover(), children: [
       { type: "text", value: `
         <div class="cover-shell">
           ` },
-      { type: "if", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource(), children: [
+      { type: "if", source: "artworkSource()", run: (a) => l(a, "artworkSource").artworkSource(), children: [
         { type: "text", value: `
             <div class="backdrop">
               <img src="` },
-        { type: "expr", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource() },
+        { type: "expr", source: "artworkSource()", run: (a) => l(a, "artworkSource").artworkSource() },
         { type: "text", value: `" alt="Album Cover">
             </div>
           ` }
@@ -719,10 +728,10 @@ const c = (a, e) => e in a ? a : globalThis, ve = [
       { type: "text", value: `
           <div class="cover">
             ` },
-      { type: "if", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource(), children: [
+      { type: "if", source: "artworkSource()", run: (a) => l(a, "artworkSource").artworkSource(), children: [
         { type: "text", value: `
               <img class="cover-image" src="` },
-        { type: "expr", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource() },
+        { type: "expr", source: "artworkSource()", run: (a) => l(a, "artworkSource").artworkSource() },
         { type: "text", value: `" alt="Album Cover">
             ` }
       ] },
@@ -734,29 +743,29 @@ const c = (a, e) => e in a ? a : globalThis, ve = [
     { type: "text", value: `
 
       <div class="details  ` },
-    { type: "if", source: "showShadows()", run: (a) => c(a, "showShadows").showShadows(), children: [
+    { type: "if", source: "showShadows()", run: (a) => l(a, "showShadows").showShadows(), children: [
       { type: "text", value: "shadows" }
     ] },
     { type: "text", value: `">
         ` },
-    { type: "if", source: "hasMetadata()", run: (a) => c(a, "hasMetadata").hasMetadata(), children: [
+    { type: "if", source: "hasMetadata()", run: (a) => l(a, "hasMetadata").hasMetadata(), children: [
       { type: "text", value: `
           <div data-role="artist" class="artist">
             <span>` },
-      { type: "expr", source: "artistText()", run: (a) => c(a, "artistText").artistText() },
+      { type: "expr", source: "artistText()", run: (a) => l(a, "artistText").artistText() },
       { type: "text", value: `</span>
           </div>
           <div data-role="title" class="title">
             <span>` },
-      { type: "expr", source: "titleText()", run: (a) => c(a, "titleText").titleText() },
+      { type: "expr", source: "titleText()", run: (a) => l(a, "titleText").titleText() },
       { type: "text", value: `</span>
           </div>
           <div class="album">` },
-      { type: "expr", source: "albumText()", run: (a) => c(a, "albumText").albumText() },
+      { type: "expr", source: "albumText()", run: (a) => l(a, "albumText").albumText() },
       { type: "text", value: `</div>
 
           ` },
-      { type: "if", source: "showLiveIndicator()", run: (a) => c(a, "showLiveIndicator").showLiveIndicator(), children: [
+      { type: "if", source: "showLiveIndicator()", run: (a) => l(a, "showLiveIndicator").showLiveIndicator(), children: [
         { type: "text", value: `
             <div class="live">Live <span></span></div>
           ` }
@@ -764,11 +773,11 @@ const c = (a, e) => e in a ? a : globalThis, ve = [
       { type: "text", value: `
 
           ` },
-      { type: "if", source: "showHorizontalTrack()", run: (a) => c(a, "showHorizontalTrack").showHorizontalTrack(), children: [
+      { type: "if", source: "showHorizontalTrack()", run: (a) => l(a, "showHorizontalTrack").showHorizontalTrack(), children: [
         { type: "text", value: `
             <div class="track inline-track">
               <div data-role="progress" class="progress" style="width: ` },
-        { type: "expr", source: "progressPercent()", run: (a) => c(a, "progressPercent").progressPercent() },
+        { type: "expr", source: "progressPercent()", run: (a) => l(a, "progressPercent").progressPercent() },
         { type: "text", value: `%;"></div>
             </div>
           ` }
@@ -779,7 +788,7 @@ const c = (a, e) => e in a ? a : globalThis, ve = [
     { type: "text", value: `
 
         ` },
-    { type: "if", source: "!hasMetadata()", run: (a) => !c(a, "hasMetadata").hasMetadata(), children: [
+    { type: "if", source: "!hasMetadata()", run: (a) => !l(a, "hasMetadata").hasMetadata(), children: [
       { type: "text", value: `
           <div class="title no-metadata"><span>Nothing playing</span></div>
         ` }
@@ -789,11 +798,11 @@ const c = (a, e) => e in a ? a : globalThis, ve = [
     </div>
 
     ` },
-    { type: "if", source: "showVerticalTrack()", run: (a) => c(a, "showVerticalTrack").showVerticalTrack(), children: [
+    { type: "if", source: "showVerticalTrack()", run: (a) => l(a, "showVerticalTrack").showVerticalTrack(), children: [
       { type: "text", value: `
       <div class="track block-track">
         <div data-role="progress" class="progress" style="width: ` },
-      { type: "expr", source: "progressPercent()", run: (a) => c(a, "progressPercent").progressPercent() },
+      { type: "expr", source: "progressPercent()", run: (a) => l(a, "progressPercent").progressPercent() },
       { type: "text", value: `%;"></div>
       </div>
     ` }
@@ -804,7 +813,7 @@ const c = (a, e) => e in a ? a : globalThis, ve = [
   ] },
   { type: "text", value: `
 ` }
-], ke = ".playback-info{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;color:var(--color-text);overflow:hidden;font-size:clamp(.9rem,var(--host-height, 240px) / 9,1.4rem)}.playback-info .now-playing{display:flex;align-items:center;gap:.1em;width:100%;min-height:0}.playback-info .cover-shell{--cover-size: min(28cqw, calc(var(--host-height, 240px) / 2.5));--cover-blur-padding: clamp(1rem, calc(var(--host-height, 240px) / 9.5), 1.5rem);--cover-glow-room: clamp(.55rem, calc(var(--host-height, 240px) / 16), .9rem);--cover-room-block: calc(var(--cover-blur-padding) + var(--cover-glow-room));--cover-room-inline-start: var(--cover-room-block);--cover-room-inline-end: var(--cover-room-block);--cover-shell-width: min( 100%, calc(var(--cover-size) + var(--cover-room-inline-start) + var(--cover-room-inline-end)) );position:relative;flex:0 0 auto;width:var(--cover-shell-width);height:min(100%,var(--cover-size) + var(--cover-room-block) * 2);box-sizing:border-box;isolation:isolate}.playback-info .cover{position:relative;display:flex;width:calc(100% - var(--cover-room-inline-start) - var(--cover-room-inline-end));height:calc(100% - var(--cover-room-block) * 2);margin-block:var(--cover-room-block);margin-inline-start:var(--cover-room-inline-start);margin-inline-end:var(--cover-room-inline-end);min-width:0;min-height:0;aspect-ratio:1/1;background:rgb(from var(--color-primary) r g b/.12);border-radius:.6em;overflow:hidden;box-sizing:border-box;z-index:2}.playback-info .backdrop{position:absolute;top:var(--cover-room-block);left:var(--cover-room-inline-start);width:calc(100% - var(--cover-room-inline-start) - var(--cover-room-inline-end));height:calc(100% - var(--cover-room-block) * 2);z-index:1;opacity:.92;filter:blur(.65em) saturate(2.1) brightness(1.16);pointer-events:none}.playback-info .backdrop img,.playback-info .cover-image{width:100%;height:100%;border-radius:.6em;object-fit:cover;display:block;box-sizing:border-box}.playback-info .cover-image{border:.18em solid rgb(from var(--color-text) r g b/.14);box-shadow:0 .8em 1.8em #00000038}.playback-info .backdrop img{transform:scale(1.02)}.playback-info .no-cover{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:.6em;background:radial-gradient(circle at top,rgb(from var(--color-primary) r g b/.35),transparent 65%),linear-gradient(135deg,rgb(from var(--color-primary) r g b/.28),rgb(from var(--color-primary) r g b/.58));border:.18em solid rgb(from var(--color-text) r g b/.14);box-shadow:0 .8em 1.8em #0000002e;box-sizing:border-box}.playback-info .no-cover i{font-size:clamp(2rem,var(--host-width, 320px) / 8,3.4rem);opacity:.92}.playback-info .details{display:flex;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center}.playback-info .details.shadows{filter:drop-shadow(-1px 1px 1px #000000)}.playback-info .artist,.playback-info .title,.playback-info .album,.playback-info .live{width:100%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-transform:uppercase;line-height:1.05}.playback-info .artist,.playback-info .title{text-overflow:clip}.playback-info .artist span,.playback-info .title span{display:inline-block;opacity:1}.playback-info .artist.scrolling span,.playback-info .title.scrolling span{white-space:nowrap;animation:playback-scroll-fade 10s linear infinite;animation-delay:2s;animation-fill-mode:both;will-change:transform,opacity}.playback-info .artist{opacity:.8;font-size:1.1em;font-weight:300}.playback-info .title{font-size:1.28em;font-weight:700;margin-top:.06em}.playback-info .title.no-metadata{white-space:wrap}.playback-info .album{margin-top:.14em;opacity:.48;font-size:.82em;font-weight:300}.playback-info .live{display:flex;align-items:center;gap:.45em;margin-top:.5em;color:#ff7070;font-size:.82em;font-weight:700}.playback-info .live span{display:inline-block;width:.7em;height:.7em;border-radius:999px;background:currentColor;animation:playback-pulse .75s ease-out infinite alternate}.playback-info .track{width:100%;height:.55em;border-radius:.15em;overflow:hidden;background:rgb(from var(--color-primary) calc(r*2) calc(g*2) calc(b*2))}.playback-info .inline-track,.playback-info .block-track{margin-top:.8em}.playback-info .progress{height:100%;background:linear-gradient(90deg,rgb(from var(--color-primary) r g b/.82),var(--color-primary));transition:width .22s linear}.playback-info.align-right .details{text-align:right;align-items:flex-end}.playback-info.align-right .live{justify-content:flex-end}.playback-info.horizontal-player .now-playing{flex-direction:row;justify-content:center}.playback-info.horizontal-player .details{flex:1 1 auto;width:min(32rem,100% - var(--cover-shell-width) - .1em);max-width:calc(100% - var(--cover-shell-width) - .1em);box-sizing:border-box;padding-inline-end:var(--cover-room-inline-start)}.playback-info.horizontal-player .cover-shell{--cover-room-inline-start: calc(var(--cover-room-block) * 1.15);--cover-room-inline-end: calc(var(--cover-room-block) * .45)}.playback-info.horizontal-player.align-right .details{padding-inline-start:var(--cover-room-inline-end);padding-inline-end:0}.playback-info.horizontal-player.align-right .cover-shell{--cover-room-inline-start: calc(var(--cover-room-block) * .45);--cover-room-inline-end: calc(var(--cover-room-block) * 1.15)}.playback-info.horizontal-player.align-right .now-playing{flex-direction:row-reverse}.playback-info.vertical-player{align-items:center}.playback-info.vertical-player .now-playing{flex-direction:column;justify-content:center;text-align:center}.playback-info.vertical-player .cover-shell{--cover-size: min(44cqw, calc(var(--host-height, 240px) / 2.25))}.playback-info.vertical-player .details{width:100%;align-items:center;text-align:center}.playback-info.vertical-player .artist,.playback-info.vertical-player .title,.playback-info.vertical-player .album,.playback-info.vertical-player .live{text-align:center}.playback-info.vertical-player .live{justify-content:center}.playback-info.vertical-player.align-right .details,.playback-info.vertical-player.align-right .artist,.playback-info.vertical-player.align-right .title,.playback-info.vertical-player.align-right .album,.playback-info.vertical-player.align-right .live{text-align:center}.playback-info.vertical-player.align-right .live{justify-content:center}.playback-info .now-playing.now-playing-change{animation:playback-pop-in .42s ease-out}@keyframes playback-scroll-fade{0%,10%{transform:translate(0);opacity:1}70%,80%{transform:translate(var(--scroll-amount, -100px));opacity:1}85%{transform:translate(var(--scroll-amount, -100px));opacity:0}85.01%{transform:translate(0);opacity:0}to{transform:translate(0);opacity:1}}@keyframes playback-pulse{0%{opacity:.55;transform:scale(.86)}to{opacity:1;transform:scale(1)}}@keyframes playback-pop-in{0%{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}", O = ye(be, { template: ve, styles: ke }), we = O, Se = { DisplayDuckWidget: O, Widget: we };
+], ke = ".playback-info{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;color:var(--color-text);overflow:hidden;font-size:clamp(.9rem,var(--host-height, 240px) / 9,1.4rem)}.playback-info .now-playing{display:flex;align-items:center;gap:.1em;width:100%;min-height:0}.playback-info .cover-shell{--cover-size: min(28cqw, calc(var(--host-height, 240px) / 2.5));--cover-blur-padding: clamp(1rem, calc(var(--host-height, 240px) / 9.5), 1.5rem);--cover-glow-room: clamp(.55rem, calc(var(--host-height, 240px) / 16), .9rem);--cover-room-block: calc(var(--cover-blur-padding) + var(--cover-glow-room));--cover-room-inline-start: var(--cover-room-block);--cover-room-inline-end: var(--cover-room-block);--cover-shell-width: min( 100%, calc(var(--cover-size) + var(--cover-room-inline-start) + var(--cover-room-inline-end)) );position:relative;flex:0 0 auto;width:var(--cover-shell-width);height:min(100%,var(--cover-size) + var(--cover-room-block) * 2);box-sizing:border-box;isolation:isolate}.playback-info .cover{position:relative;display:flex;width:calc(100% - var(--cover-room-inline-start) - var(--cover-room-inline-end));height:calc(100% - var(--cover-room-block) * 2);margin-block:var(--cover-room-block);margin-inline-start:var(--cover-room-inline-start);margin-inline-end:var(--cover-room-inline-end);min-width:0;min-height:0;aspect-ratio:1/1;background:rgb(from var(--color-primary) r g b/.12);border-radius:.6em;overflow:hidden;box-sizing:border-box;z-index:2}.playback-info .backdrop{position:absolute;top:var(--cover-room-block);left:var(--cover-room-inline-start);width:calc(100% - var(--cover-room-inline-start) - var(--cover-room-inline-end));height:calc(100% - var(--cover-room-block) * 2);z-index:1;opacity:.92;filter:blur(.65em) saturate(2.1) brightness(1.16);pointer-events:none}.playback-info .backdrop img,.playback-info .cover-image{width:100%;height:100%;border-radius:.6em;object-fit:cover;display:block;box-sizing:border-box}.playback-info .cover-image{border:.18em solid rgb(from var(--color-text) r g b/.14);box-shadow:0 .8em 1.8em #00000038}.playback-info .backdrop img{transform:scale(1.02)}.playback-info .no-cover{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:.6em;background:radial-gradient(circle at top,rgb(from var(--color-primary) r g b/.35),transparent 65%),linear-gradient(135deg,rgb(from var(--color-primary) r g b/.28),rgb(from var(--color-primary) r g b/.58));border:.18em solid rgb(from var(--color-text) r g b/.14);box-shadow:0 .8em 1.8em #0000002e;box-sizing:border-box}.playback-info .no-cover i{font-size:clamp(2rem,var(--host-width, 320px) / 8,3.4rem);opacity:.92}.playback-info .details{display:flex;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center}.playback-info .details.shadows{filter:drop-shadow(-1px 1px 1px #000000)}.playback-info .artist,.playback-info .title,.playback-info .album,.playback-info .live{width:100%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-transform:uppercase;line-height:1.05}.playback-info .artist,.playback-info .title{text-overflow:clip}.playback-info .artist span,.playback-info .title span{display:inline-block;opacity:1}.playback-info .artist.scrolling span,.playback-info .title.scrolling span{white-space:nowrap;animation:playback-scroll-fade 10s linear infinite;animation-delay:2s;animation-fill-mode:both;will-change:transform,opacity}.playback-info .artist{opacity:.8;font-size:1.1em;font-weight:300}.playback-info .title{font-size:1.28em;font-weight:700;margin-top:.06em}.playback-info .title.no-metadata{white-space:wrap}.playback-info .album{margin-top:.14em;opacity:.48;font-size:.82em;font-weight:300}.playback-info .live{display:flex;align-items:center;gap:.45em;margin-top:.5em;color:#ff7070;font-size:.82em;font-weight:700}.playback-info .live span{display:inline-block;width:.7em;height:.7em;border-radius:999px;background:currentColor;animation:playback-pulse .75s ease-out infinite alternate}.playback-info .track{width:100%;height:.55em;border-radius:.15em;overflow:hidden;background:rgb(from var(--color-primary) calc(r*2) calc(g*2) calc(b*2))}.playback-info .inline-track,.playback-info .block-track{margin-top:.8em}.playback-info .progress{height:100%;background:linear-gradient(90deg,rgb(from var(--color-primary) r g b/.82),var(--color-primary));transition:width .22s linear}.playback-info.align-right .details{text-align:right;align-items:flex-end}.playback-info.align-right .live{justify-content:flex-end}.playback-info.horizontal-player .now-playing{flex-direction:row;justify-content:center}.playback-info.horizontal-player .details{flex:1 1 auto;width:min(32rem,100% - var(--cover-shell-width) - .1em);max-width:calc(100% - var(--cover-shell-width) - .1em);box-sizing:border-box;padding-inline-end:var(--cover-room-inline-start)}.playback-info.horizontal-player .cover-shell{--cover-room-inline-start: calc(var(--cover-room-block) * 1.15);--cover-room-inline-end: calc(var(--cover-room-block) * .45)}.playback-info.horizontal-player.align-right .details{padding-inline-start:var(--cover-room-inline-end);padding-inline-end:0}.playback-info.horizontal-player.align-right .cover-shell{--cover-room-inline-start: calc(var(--cover-room-block) * .45);--cover-room-inline-end: calc(var(--cover-room-block) * 1.15)}.playback-info.horizontal-player.align-right .now-playing{flex-direction:row-reverse}.playback-info.vertical-player{align-items:center}.playback-info.vertical-player .now-playing{flex-direction:column;justify-content:center;text-align:center}.playback-info.vertical-player .cover-shell{--cover-size: min(44cqw, calc(var(--host-height, 240px) / 2.25))}.playback-info.vertical-player .details{width:100%;align-items:center;text-align:center}.playback-info.vertical-player .artist,.playback-info.vertical-player .title,.playback-info.vertical-player .album,.playback-info.vertical-player .live{text-align:center}.playback-info.vertical-player .live{justify-content:center}.playback-info.vertical-player.align-right .details,.playback-info.vertical-player.align-right .artist,.playback-info.vertical-player.align-right .title,.playback-info.vertical-player.align-right .album,.playback-info.vertical-player.align-right .live{text-align:center}.playback-info.vertical-player.align-right .live{justify-content:center}.playback-info .now-playing{transition:opacity .25s ease,filter .25s ease}.playback-info .now-playing.is-leaving{opacity:0;filter:blur(3px)}@keyframes playback-scroll-fade{0%,10%{transform:translate(0);opacity:1}70%,80%{transform:translate(var(--scroll-amount, -100px));opacity:1}85%{transform:translate(var(--scroll-amount, -100px));opacity:0}85.01%{transform:translate(0);opacity:0}to{transform:translate(0);opacity:1}}@keyframes playback-pulse{0%{opacity:.55;transform:scale(.86)}to{opacity:1;transform:scale(1)}}", O = ye(be, { template: ve, styles: ke }), we = O, Se = { DisplayDuckWidget: O, Widget: we };
 export {
   O as DisplayDuckWidget,
   we as Widget,

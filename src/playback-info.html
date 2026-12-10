@@ -1,6 +1,6 @@
 {{#if showWidget()}}
   <div class="{{ playerClass() }}">
-    <div data-role="now-playing" class="now-playing">
+    <div data-role="now-playing" class="now-playing{{#if isEntering()}} is-leaving{{/if}}">
       {{#if showCover()}}
         <div class="cover-shell">
           {{#if artworkSource()}}

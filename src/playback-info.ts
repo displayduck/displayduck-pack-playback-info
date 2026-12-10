@@ -33,14 +33,16 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
   private unsubscribeNowPlaying: (() => void) | null = null;
   private unsubscribeResize: (() => void) | null = null;
   private tickerId: ReturnType<typeof setInterval> | null = null;
-  private animationTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private swapTimerId: ReturnType<typeof setTimeout> | null = null;
   private inactiveHideTimerId: ReturnType<typeof setTimeout> | null = null;
   private pendingInactiveMedia: SystemNowPlayingMedia | null = null;
   private lastNowPlayingKey = '';
   private lastTickAt = 0;
   private playbackAnchorAtMs = 0;
   private playbackAnchorPosition = 0;
-  private pendingNowPlayingAnimation = false;
+  private entering = false;
+  private hasRendered = false;
+  private readonly fadeMs = 250;
   private readonly inactiveHideDelayMs = 5000;
   private readonly verticalLayoutTolerancePx = 2;
   private readonly mediaState = signal<SystemNowPlayingMedia>(createEmptyMedia());
@@ -63,7 +65,10 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
 
   public afterRender(): void {
     this.updateProgressElement();
-    this.applyNowPlayingAnimation();
+    this.hasRendered = true;
+    if (this.entering) {
+      this.fadeIn();
+    }
     void this.checkTextOverflow();
   }
 
@@ -80,14 +85,18 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
       clearInterval(this.tickerId);
       this.tickerId = null;
     }
-    if (this.animationTimeoutId) {
-      clearTimeout(this.animationTimeoutId);
-      this.animationTimeoutId = null;
+    if (this.swapTimerId) {
+      clearTimeout(this.swapTimerId);
+      this.swapTimerId = null;
     }
     if (this.inactiveHideTimerId) {
       clearTimeout(this.inactiveHideTimerId);
       this.inactiveHideTimerId = null;
     }
+  }
+
+  public isEntering(): boolean {
+    return this.entering;
   }
 
   public showWidget(): boolean {
@@ -233,9 +242,6 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
     const nowPlayingChanged = nowPlayingKey !== this.lastNowPlayingKey;
     if (nowPlayingChanged) {
       this.lastNowPlayingKey = nowPlayingKey;
-      if (nowPlayingKey) {
-        this.pendingNowPlayingAnimation = true;
-      }
     }
 
     const nowMs = performance.now();
@@ -261,7 +267,11 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
     }
 
     this.currentMedia = cloneMedia(media);
-    this.syncMediaState();
+    if (nowPlayingChanged && this.hasRendered) {
+      this.crossfade();
+    } else if (!this.swapTimerId) {
+      this.syncMediaState();
+    }
     this.updateProgressElement();
   }
 
@@ -414,32 +424,27 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
       : 'vertical-player';
   }
 
-  private applyNowPlayingAnimation(): void {
-    if (!this.pendingNowPlayingAnimation) {
-      return;
+  // Fade the current track out, swap the data, then fade the new one in.
+  private crossfade(): void {
+    if (this.swapTimerId) {
+      clearTimeout(this.swapTimerId);
     }
-    this.pendingNowPlayingAnimation = false;
+    this.dom.query('[data-role="now-playing"]').addClass('is-leaving');
+    this.swapTimerId = setTimeout(() => {
+      this.swapTimerId = null;
+      this.entering = true;
+      if (!this.syncMediaState()) {
+        this.fadeIn();
+      }
+    }, this.fadeMs);
+  }
 
-    const element = this.dom.query('[data-role="now-playing"]');
-    element.removeClass('now-playing-change');
-
-    if (this.animationTimeoutId) {
-      clearTimeout(this.animationTimeoutId);
-    }
-    // A worker can't force a synchronous reflow between the remove and the
-    // add the way the old ctx-era code did (void element
-    // .getBoundingClientRect() between two live DOM writes) -- dom-proxy
-    // writes are fire-and-forget postMessage sends, not synchronous calls.
-    // A short deferred re-add gives the host a real event-loop turn (and a
-    // paint) between the two, which is enough in practice to restart the
-    // CSS animation.
-    this.animationTimeoutId = setTimeout(() => {
-      this.dom.query('[data-role="now-playing"]').addClass('now-playing-change');
-      this.animationTimeoutId = setTimeout(() => {
-        this.dom.query('[data-role="now-playing"]').removeClass('now-playing-change');
-        this.animationTimeoutId = null;
-      }, 420);
-    }, 20);
+  private fadeIn(): void {
+    // Let the hidden render paint once so the opacity transition has a start.
+    setTimeout(() => {
+      this.entering = false;
+      this.dom.query('[data-role="now-playing"]').removeClass('is-leaving');
+    }, 30);
   }
 
   private async checkTextOverflow(): Promise<void> {
@@ -471,13 +476,14 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
     this.dom.query('[data-role="progress"]').setStyle('width', `${this.progressPercent()}%`);
   }
 
-  private syncMediaState(): void {
+  private syncMediaState(): boolean {
     const currentState = this.mediaState();
     if (this.isRenderableMediaEqual(currentState, this.currentMedia)) {
-      return;
+      return false;
     }
 
     this.mediaState.set(cloneMedia(this.currentMedia));
+    return true;
   }
 
   private isRenderableMediaEqual(
