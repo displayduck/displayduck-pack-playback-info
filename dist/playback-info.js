@@ -1,5 +1,5 @@
 const ae = () => typeof crypto < "u" && typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `req-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-class ie {
+class re {
   constructor() {
     this.pending = /* @__PURE__ */ new Map(), this.subscribers = /* @__PURE__ */ new Map(), this.handleMessage = (e) => {
       const t = e.data;
@@ -13,19 +13,19 @@ class ie {
     }, self.addEventListener("message", this.handleMessage);
   }
   call(e, t) {
-    const i = ae(), o = { kind: "request", id: i, method: e, params: t };
+    const r = ae(), o = { kind: "request", id: r, method: e, params: t };
     return new Promise((s, d) => {
-      this.pending.set(i, { resolve: s, reject: d }), self.postMessage(o);
+      this.pending.set(r, { resolve: s, reject: d }), self.postMessage(o);
     });
   }
   emit(e, t) {
-    const i = { kind: "event", method: e, params: t };
-    self.postMessage(i);
+    const r = { kind: "event", method: e, params: t };
+    self.postMessage(r);
   }
   subscribe(e, t) {
-    let i = this.subscribers.get(e);
-    return i || (i = /* @__PURE__ */ new Set(), this.subscribers.set(e, i)), i.add(t), () => {
-      i?.delete(t);
+    let r = this.subscribers.get(e);
+    return r || (r = /* @__PURE__ */ new Set(), this.subscribers.set(e, r)), r.add(t), () => {
+      r?.delete(t);
     };
   }
   handleResponse(e) {
@@ -35,12 +35,12 @@ class ie {
   handlePush(e) {
     const t = this.subscribers.get(e.channel);
     if (t?.size)
-      for (const i of [...t])
-        i(e.payload);
+      for (const r of [...t])
+        r(e.payload);
   }
 }
 let A = null;
-const z = () => (A || (A = new ie()), A), re = (a) => String(a ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;"), L = /* @__PURE__ */ new Set(), I = (a, e) => {
+const z = () => (A || (A = new re()), A), ie = (a) => String(a ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;"), L = /* @__PURE__ */ new Set(), I = (a, e) => {
   try {
     return a.run(e);
   } catch (t) {
@@ -48,24 +48,24 @@ const z = () => (A || (A = new ie()), A), re = (a) => String(a ?? "").replaceAll
   }
 }, R = (a, e) => {
   let t = "";
-  for (const i of a) {
-    if (i.type === "text") {
-      t += i.value;
+  for (const r of a) {
+    if (r.type === "text") {
+      t += r.value;
       continue;
     }
-    if (i.type === "expr") {
-      t += re(I(i, e));
+    if (r.type === "expr") {
+      t += ie(I(r, e));
       continue;
     }
-    if (i.type === "if") {
-      I(i, e) && (t += R(i.children, e));
+    if (r.type === "if") {
+      I(r, e) && (t += R(r.children, e));
       continue;
     }
-    const o = I(i, e);
+    const o = I(r, e);
     if (Array.isArray(o))
       for (const s of o) {
         const d = Object.create(e);
-        d.__item = s, t += R(i.children, d);
+        d.__item = s, t += R(r.children, d);
       }
   }
   return t;
@@ -76,16 +76,16 @@ const z = () => (A || (A = new ie()), A), re = (a) => String(a ?? "").replaceAll
   return e._isSignal === !0 && typeof e.set == "function" && typeof e.subscribe == "function";
 }, U = (a) => {
   let e = a;
-  const t = /* @__PURE__ */ new Set(), i = (() => e);
-  return i._isSignal = !0, i.set = (o) => {
+  const t = /* @__PURE__ */ new Set(), r = (() => e);
+  return r._isSignal = !0, r.set = (o) => {
     if (!Object.is(e, o)) {
       e = o;
       for (const s of t)
         s(e);
     }
-  }, i.update = (o) => {
-    i.set(o(e));
-  }, i.subscribe = (o) => (t.add(o), () => t.delete(o)), i;
+  }, r.update = (o) => {
+    r.set(o(e));
+  }, r.subscribe = (o) => (t.add(o), () => t.delete(o)), r;
 }, se = /* @__PURE__ */ new Set([
   // Worker/message-channel plumbing the RPC layer itself needs.
   "self",
@@ -198,27 +198,27 @@ const z = () => (A || (A = new ie()), A), re = (a) => String(a ?? "").replaceAll
 le();
 const ce = (a, e) => {
   const t = [];
-  for (const i of Object.keys(a)) {
-    const o = a[i];
+  for (const r of Object.keys(a)) {
+    const o = a[r];
     ne(o) && t.push(o.subscribe(() => e()));
   }
   return () => {
-    for (const i of t)
-      i();
+    for (const r of t)
+      r();
   };
 }, de = (a, e) => new Proxy(
   { payload: e },
   {
-    get(t, i) {
-      if (typeof i != "string")
+    get(t, r) {
+      if (typeof r != "string")
         return;
-      if (i in t)
-        return t[i];
-      const o = a[i];
+      if (r in t)
+        return t[r];
+      const o = a[r];
       return typeof o == "function" ? o.bind(a) : o;
     },
-    has(t, i) {
-      return typeof i != "string" ? !1 : i in t || i in a;
+    has(t, r) {
+      return typeof r != "string" ? !1 : r in t || r in a;
     }
   }
 ), q = "{{ASSETS}}", pe = /\{\{pack-install-path\}\}\/([^"')\s]+)/g, W = (a, e) => {
@@ -228,9 +228,9 @@ const ce = (a, e) => {
   if (!e)
     return a;
   let t = a;
-  return t.includes(q) && (t = t.replaceAll(q, e)), t.replace(pe, (i, o) => W(e, o));
+  return t.includes(q) && (t = t.replaceAll(q, e)), t.replace(pe, (r, o) => W(e, o));
 };
-class he {
+class ue {
   constructor(e, t) {
     this.rpc = e, this.selector = t;
   }
@@ -259,7 +259,7 @@ class he {
     return this.rpc.call("dom.getRect", { selector: this.selector });
   }
 }
-let ue = class {
+let he = class {
   get config() {
     return this._getConfig();
   }
@@ -271,8 +271,8 @@ let ue = class {
   get payload() {
     return this._getPayload();
   }
-  on(e, t, i) {
-    return this._onRegister(e, t, i);
+  on(e, t, r) {
+    return this._onRegister(e, t, r);
   }
   /** Pushed by the host's real ResizeObserver on the mount element -- a
    * worker can't do a synchronous getBoundingClientRect() read cheaply
@@ -287,15 +287,15 @@ let ue = class {
 };
 const ye = (a, e) => {
   const t = z();
-  let i = null, o = {}, s = {}, d = "", h = [], b = [], u = !1, m = !1, v = () => {
+  let r = null, o = {}, s = {}, d = "", u = [], b = [], h = !1, m = !1, v = () => {
   };
   const x = /* @__PURE__ */ new Map();
   let N = null;
-  const j = (r, n, l) => {
-    let p = x.get(r);
-    p || (p = /* @__PURE__ */ new Map(), x.set(r, p));
+  const j = (i, n, l) => {
+    let p = x.get(i);
+    p || (p = /* @__PURE__ */ new Map(), x.set(i, p));
     let y = p.get(n);
-    return y || (y = /* @__PURE__ */ new Set(), p.set(n, y), t.emit("on.register", { eventName: r, selector: n })), y.add(l), N ??= t.subscribe("dom-event", (T) => {
+    return y || (y = /* @__PURE__ */ new Set(), p.set(n, y), t.emit("on.register", { eventName: i, selector: n })), y.add(l), N ??= t.subscribe("dom-event", (T) => {
       const g = T, k = x.get(g.eventName)?.get(g.selector);
       if (k)
         for (const te of [...k])
@@ -305,36 +305,36 @@ const ye = (a, e) => {
     };
   }, P = /* @__PURE__ */ new Set();
   let E = null;
-  const V = (r) => (P.add(r), E ??= t.subscribe("resize", (n) => {
+  const V = (i) => (P.add(i), E ??= t.subscribe("resize", (n) => {
     const l = n;
     for (const p of [...P])
       p(l);
   }), () => {
-    P.delete(r);
+    P.delete(i);
   }), $ = {
-    fetch: (r) => t.call("network.fetch", { url: r }),
-    fetchAsDataUrl: (r) => t.call("network.fetchAsDataUrl", { url: r }),
-    checkIframeEmbeddable: (r) => t.call("app.checkIframeEmbeddable", { url: r }),
-    request: (r, n) => t.call("network.request", {
-      url: r,
+    fetch: (i) => t.call("network.fetch", { url: i }),
+    fetchAsDataUrl: (i) => t.call("network.fetchAsDataUrl", { url: i }),
+    checkIframeEmbeddable: (i) => t.call("app.checkIframeEmbeddable", { url: i }),
+    request: (i, n) => t.call("network.request", {
+      url: i,
       method: n?.method ?? "GET",
       headers: n?.headers,
       body: n?.body
     })
   }, B = {
-    get: (r) => t.call("storage.get", { key: r }),
-    set: (r, n) => t.call("storage.set", { key: r, value: n }),
-    remove: (r) => t.call("storage.remove", { key: r })
+    get: (i) => t.call("storage.get", { key: i }),
+    set: (i, n) => t.call("storage.set", { key: i, value: n }),
+    remove: (i) => t.call("storage.remove", { key: i })
   }, S = /* @__PURE__ */ new Map();
   let D = null;
   const K = {
-    playHls: (r) => t.call("media.playHls", { url: r }),
+    playHls: (i) => t.call("media.playHls", { url: i }),
     stop: () => t.call("media.stop"),
-    setVolume: (r) => t.call("media.setVolume", { volume: r }),
-    setMuted: (r) => t.call("media.setMuted", { muted: r }),
-    on: (r, n) => {
-      let l = S.get(r);
-      return l || (l = /* @__PURE__ */ new Set(), S.set(r, l)), l.add(n), D ??= t.subscribe("media-event", (p) => {
+    setVolume: (i) => t.call("media.setVolume", { volume: i }),
+    setMuted: (i) => t.call("media.setMuted", { muted: i }),
+    on: (i, n) => {
+      let l = S.get(i);
+      return l || (l = /* @__PURE__ */ new Set(), S.set(i, l)), l.add(n), D ??= t.subscribe("media-event", (p) => {
         const { eventName: y, detail: T } = p, g = S.get(y);
         if (g)
           for (const k of [...g])
@@ -344,46 +344,46 @@ const ye = (a, e) => {
       };
     }
   }, G = {
-    listDevices: (r) => t.call("audio.listDevices", { vendor: r }),
-    setVolume: (r, n, l) => t.call("audio.setVolume", { vendor: r, deviceId: n, volumePercent: l }),
-    setMuted: (r, n, l) => t.call("audio.setMuted", { vendor: r, deviceId: n, muted: l })
+    listDevices: (i) => t.call("audio.listDevices", { vendor: i }),
+    setVolume: (i, n, l) => t.call("audio.setVolume", { vendor: i, deviceId: n, volumePercent: l }),
+    setMuted: (i, n, l) => t.call("audio.setMuted", { vendor: i, deviceId: n, muted: l })
   };
   let H = null, f = null;
   const J = {
-    subscribe: (r, n) => (f = n, H ??= t.subscribe("metrics-update", (l) => {
+    subscribe: (i, n) => (f = n, H ??= t.subscribe("metrics-update", (l) => {
       f?.(l);
-    }), t.call("metrics.subscribe", { intervalMs: r }), () => {
+    }), t.call("metrics.subscribe", { intervalMs: i }), () => {
       f = null, t.call("metrics.unsubscribe").catch(() => {
       });
     })
   }, X = {
-    has: (r) => h.includes(r),
+    has: (i) => u.includes(i),
     get requested() {
       return b;
     }
   }, Q = {
-    setLoading: (r) => t.emit("app.setLoading", { loading: r }),
+    setLoading: (i) => t.emit("app.setLoading", { loading: i }),
     focusView: () => t.call("app.focusView"),
-    setRequireFocus: (r) => t.call("app.setRequireFocus", { required: r }),
+    setRequireFocus: (i) => t.call("app.setRequireFocus", { required: i }),
     isViewFocused: () => t.call("app.isViewFocused"),
-    switchView: (r) => t.call("app.switchView", { viewNumber: r })
+    switchView: (i) => t.call("app.switchView", { viewNumber: i })
   }, Y = {
-    query: (r) => new he(t, r)
+    query: (i) => new ue(t, i)
   }, Z = {
-    resolve: (r) => W(d, r)
+    resolve: (i) => W(d, i)
   }, M = () => {
-    if (u = !1, !i || m)
+    if (h = !1, !r || m)
       return;
-    const r = de(i, o), n = _(oe(e.template, r), d), l = _(e.styles, d);
-    t.emit("render", { html: n, styles: l }), i.afterRender?.();
+    const i = de(r, o), n = _(oe(e.template, i), d), l = _(e.styles, d);
+    t.emit("render", { html: n, styles: l }), r.afterRender?.();
   }, ee = () => {
-    u || m || (u = !0, queueMicrotask(() => {
-      !m && u && M();
+    h || m || (h = !0, queueMicrotask(() => {
+      !m && h && M();
     }));
   };
-  t.subscribe("init", (r) => {
-    const n = r;
-    o = n.payload ?? {}, s = n.config ?? {}, d = n.assetsBaseUrl ?? "", h = n.grantedPermissions ?? [], b = n.requestedPermissions ?? [], i = new a(), i._attach({
+  t.subscribe("init", (i) => {
+    const n = i;
+    o = n.payload ?? {}, s = n.config ?? {}, d = n.assetsBaseUrl ?? "", u = n.grantedPermissions ?? [], b = n.requestedPermissions ?? [], r = new a(), r._attach({
       dom: Y,
       assets: Z,
       network: $,
@@ -397,13 +397,13 @@ const ye = (a, e) => {
       getPayload: () => o,
       onRegister: j,
       onResizeRegister: V
-    }), v = ce(i, ee), i.onInit?.(), M();
-  }), t.subscribe("payload-update", (r) => {
-    const n = r;
-    o = n.payload ?? {}, s = n.config ?? {}, i?.onUpdate?.(o), M();
+    }), v = ce(r, ee), r.onInit?.(), M();
+  }), t.subscribe("payload-update", (i) => {
+    const n = i;
+    o = n.payload ?? {}, s = n.config ?? {}, r?.onUpdate?.(o), M();
   }), t.subscribe("destroy", () => {
-    m = !0, u = !1, v(), N?.(), E?.(), D?.(), H?.(), f && (f = null, t.call("metrics.unsubscribe").catch(() => {
-    })), i?.onDestroy?.();
+    m = !0, h = !1, v(), N?.(), E?.(), D?.(), H?.(), f && (f = null, t.call("metrics.unsubscribe").catch(() => {
+    })), r?.onDestroy?.();
   }), t.emit("ready");
 }, me = async () => {
   const a = await z().call("media.getNowPlaying");
@@ -416,24 +416,24 @@ const ye = (a, e) => {
       metadata: null,
       playback: null
     };
-  const e = Number.isFinite(a.duration) ? a.duration ?? void 0 : void 0, t = fe(a.status), i = {
+  const e = Number.isFinite(a.duration) ? a.duration ?? void 0 : void 0, t = fe(a.status), r = {
     title: a.title,
     artist: typeof a.artist == "string" ? a.artist : void 0,
     album: typeof a.album == "string" ? a.album : void 0,
     artworkUrl: typeof a.artworkUrl == "string" ? a.artworkUrl : void 0,
     artworkData: typeof a.artworkData == "string" ? a.artworkData : void 0,
     duration: e
-  }, o = Number.isFinite(a.playbackRate) && a.playbackRate != null ? a.playbackRate : t === "playing" ? 1 : 0, s = !Number.isFinite(e) || (e ?? 0) <= 0, d = a.canSeek === !1, h = a.isLivestream === !0, b = /(chrome|msedge|firefox|brave|opera|vivaldi|arc)/i.test(a.app ?? ""), u = /\blive\b|🔴|\[live\]|\(live\)/i.test(a.title ?? ""), m = (e ?? 0) >= 10800, v = b && t === "playing" && (u || m);
+  }, o = Number.isFinite(a.playbackRate) && a.playbackRate != null ? a.playbackRate : t === "playing" ? 1 : 0, s = !Number.isFinite(e) || (e ?? 0) <= 0, d = a.canSeek === !1, u = a.isLivestream === !0, b = /(chrome|msedge|firefox|brave|opera|vivaldi|arc)/i.test(a.app ?? ""), h = /\blive\b|🔴|\[live\]|\(live\)/i.test(a.title ?? ""), m = (e ?? 0) >= 10800, v = b && t === "playing" && (h || m);
   return {
     app: typeof a.app == "string" ? a.app : void 0,
-    metadata: i,
+    metadata: r,
     playback: {
       status: t,
       position: Number.isFinite(a.elapsedTime) && a.elapsedTime != null ? a.elapsedTime : 0,
       shuffle: !1,
       repeatMode: "none",
       playbackRate: o,
-      isLivestream: h || s || d || v,
+      isLivestream: u || s || d || v,
       canNext: a.canNext ?? void 0,
       canPrevious: a.canPrevious ?? void 0,
       canPlay: a.canPlay ?? void 0,
@@ -458,7 +458,7 @@ const ye = (a, e) => {
   metadata: a.metadata ? { ...a.metadata } : null,
   playback: a.playback ? { ...a.playback } : null
 });
-let be = class extends ue {
+let be = class extends he {
   constructor() {
     super(...arguments), this.currentMedia = C(), this.unsubscribeNowPlaying = null, this.unsubscribeResize = null, this.tickerId = null, this.animationTimeoutId = null, this.inactiveHideTimerId = null, this.pendingInactiveMedia = null, this.lastNowPlayingKey = "", this.lastTickAt = 0, this.playbackAnchorAtMs = 0, this.playbackAnchorPosition = 0, this.pendingNowPlayingAnimation = !1, this.inactiveHideDelayMs = 5e3, this.verticalLayoutTolerancePx = 2, this.mediaState = U(C()), this.playerStyleClassState = U("horizontal-player");
   }
@@ -487,6 +487,10 @@ let be = class extends ue {
   }
   hideCover() {
     return this.booleanConfig("hideCover", !1);
+  }
+  // Reserve the cover's space for the whole track, also while its artwork is still missing.
+  showCover() {
+    return !this.hideCover() && this.hasMetadata();
   }
   hasMetadata() {
     return !!this.nowPlaying().metadata;
@@ -520,8 +524,8 @@ let be = class extends ue {
     const e = this.currentMedia.metadata?.duration ?? 0, t = this.currentMedia.playback?.position ?? 0;
     if (!Number.isFinite(e) || e <= 0)
       return 0;
-    const i = t / e * 100;
-    return Math.max(0, Math.min(100, Math.round(i * 100) / 100));
+    const r = t / e * 100;
+    return Math.max(0, Math.min(100, Math.round(r * 100) / 100));
   }
   showShadows() {
     return this.booleanConfig("shadow", !1);
@@ -563,19 +567,19 @@ let be = class extends ue {
       this.scheduleInactiveHide(e);
       return;
     }
-    this.inactiveHideTimerId && (clearTimeout(this.inactiveHideTimerId), this.inactiveHideTimerId = null), this.pendingInactiveMedia = null;
+    this.inactiveHideTimerId && (clearTimeout(this.inactiveHideTimerId), this.inactiveHideTimerId = null), this.pendingInactiveMedia = null, e = this.keepTrackArtwork(e);
     const t = this.buildNowPlayingKey(e);
     t !== this.lastNowPlayingKey && (this.lastNowPlayingKey = t, t && (this.pendingNowPlayingAnimation = !0));
     const o = performance.now(), s = e.playback;
     if (s) {
-      const d = Number.isFinite(s.position) ? s.position : 0, h = this.clampPositionToDuration(d, e);
+      const d = Number.isFinite(s.position) ? s.position : 0, u = this.clampPositionToDuration(d, e);
       e = {
         ...e,
         playback: {
           ...s,
-          position: h
+          position: u
         }
-      }, this.playbackAnchorAtMs = o, this.playbackAnchorPosition = h;
+      }, this.playbackAnchorAtMs = o, this.playbackAnchorPosition = u;
     } else
       this.playbackAnchorAtMs = o, this.playbackAnchorPosition = 0;
     this.currentMedia = w(e), this.syncMediaState(), this.updateProgressElement();
@@ -591,8 +595,8 @@ let be = class extends ue {
   }
   startProgressTicker(e = 250) {
     this.lastTickAt = performance.now(), this.tickerId = setInterval(() => {
-      const t = performance.now(), i = (t - this.lastTickAt) / 1e3;
-      this.lastTickAt = t, this.tickProgress(i);
+      const t = performance.now(), r = (t - this.lastTickAt) / 1e3;
+      this.lastTickAt = t, this.tickProgress(r);
     }, e);
   }
   tickProgress(e) {
@@ -601,10 +605,10 @@ let be = class extends ue {
     const t = this.currentMedia.playback;
     if (!t || t.status !== "playing" || (t.playbackRate ?? 0) <= 0)
       return;
-    const i = this.derivedPosition(performance.now(), this.currentMedia);
-    if (i == null)
+    const r = this.derivedPosition(performance.now(), this.currentMedia);
+    if (r == null)
       return;
-    const o = this.clampPositionToDuration(i, this.currentMedia);
+    const o = this.clampPositionToDuration(r, this.currentMedia);
     Math.abs(o - t.position) < 0.05 || (this.currentMedia = {
       ...this.currentMedia,
       playback: {
@@ -614,38 +618,44 @@ let be = class extends ue {
     }, this.updateProgressElement());
   }
   derivedPosition(e, t) {
-    const i = t.playback;
-    if (!i)
+    const r = t.playback;
+    if (!r)
       return null;
-    const o = i.playbackRate ?? 0;
+    const o = r.playbackRate ?? 0;
     if (o <= 0)
-      return i.position ?? 0;
+      return r.position ?? 0;
     if (this.playbackAnchorAtMs <= 0)
-      return this.playbackAnchorAtMs = e, this.playbackAnchorPosition = i.position ?? 0, this.playbackAnchorPosition;
+      return this.playbackAnchorAtMs = e, this.playbackAnchorPosition = r.position ?? 0, this.playbackAnchorPosition;
     const s = (e - this.playbackAnchorAtMs) / 1e3;
-    return !Number.isFinite(s) || s < 0 ? i.position ?? 0 : (this.playbackAnchorPosition ?? 0) + s * o;
+    return !Number.isFinite(s) || s < 0 ? r.position ?? 0 : (this.playbackAnchorPosition ?? 0) + s * o;
   }
   clampPositionToDuration(e, t) {
-    const i = Number.isFinite(e) ? Math.max(0, e) : 0, o = t.metadata?.duration ?? 0;
-    return Number.isFinite(o) && o > 0 ? Math.min(o, i) : i;
+    const r = Number.isFinite(e) ? Math.max(0, e) : 0, o = t.metadata?.duration ?? 0;
+    return Number.isFinite(o) && o > 0 ? Math.min(o, r) : r;
   }
   buildNowPlayingKey(e) {
     const t = e.metadata;
     return t ? [
       t.title ?? "",
       t.artist ?? "",
-      t.album ?? "",
-      t.artworkUrl ?? "",
-      t.artworkData ?? ""
+      t.album ?? ""
     ].join("|") : "";
   }
+  // Players often send an update without artwork mid-track; keep the cover of the same track instead of dropping it.
+  keepTrackArtwork(e) {
+    const t = e.metadata, r = this.currentMedia.metadata;
+    return !t || !r || t.artworkData?.trim() || t.artworkUrl?.trim() || this.buildNowPlayingKey(e) !== this.buildNowPlayingKey(this.currentMedia) ? e : {
+      ...e,
+      metadata: { ...t, artworkData: r.artworkData, artworkUrl: r.artworkUrl }
+    };
+  }
   updatePlayerSize(e, t) {
-    const i = this.resolvePlayerStyleClass(Math.round(e), Math.round(t));
-    this.playerStyleClassState() !== i && this.playerStyleClassState.set(i);
+    const r = this.resolvePlayerStyleClass(Math.round(e), Math.round(t));
+    this.playerStyleClassState() !== r && this.playerStyleClassState.set(r);
   }
   resolvePlayerStyleClass(e, t) {
-    const i = this.orientation();
-    return i === "horizontal" ? "horizontal-player" : i === "vertical" ? "vertical-player" : e - t > this.verticalLayoutTolerancePx ? "horizontal-player" : "vertical-player";
+    const r = this.orientation();
+    return r === "horizontal" ? "horizontal-player" : r === "vertical" ? "vertical-player" : e - t > this.verticalLayoutTolerancePx ? "horizontal-player" : "vertical-player";
   }
   applyNowPlayingAnimation() {
     if (!this.pendingNowPlayingAnimation)
@@ -667,10 +677,10 @@ let be = class extends ue {
       this.dom.query(e).removeClass("scrolling");
       return;
     }
-    const i = await this.dom.query(e).getRect(), o = i.scrollWidth > i.clientWidth;
+    const r = await this.dom.query(e).getRect(), o = r.scrollWidth > r.clientWidth;
     this.dom.query(e).toggleClass("scrolling", o), this.dom.query(`${e} span`).setStyle(
       "--scroll-amount",
-      o ? `${i.clientWidth - i.scrollWidth}px` : "0px"
+      o ? `${r.clientWidth - r.scrollWidth}px` : "0px"
     );
   }
   updateProgressElement() {
@@ -681,8 +691,8 @@ let be = class extends ue {
     this.isRenderableMediaEqual(e, this.currentMedia) || this.mediaState.set(w(this.currentMedia));
   }
   isRenderableMediaEqual(e, t) {
-    const i = e.metadata, o = t.metadata;
-    return !i && !o ? !0 : !i || !o ? !1 : (e.app ?? "") === (t.app ?? "") && i.title === o.title && (i.artist ?? "") === (o.artist ?? "") && (i.album ?? "") === (o.album ?? "") && (i.artworkUrl ?? "") === (o.artworkUrl ?? "") && (i.artworkData ?? "") === (o.artworkData ?? "") && (i.duration ?? 0) === (o.duration ?? 0) && !!e.playback?.isLivestream == !!t.playback?.isLivestream;
+    const r = e.metadata, o = t.metadata;
+    return !r && !o ? !0 : !r || !o ? !1 : (e.app ?? "") === (t.app ?? "") && r.title === o.title && (r.artist ?? "") === (o.artist ?? "") && (r.album ?? "") === (o.album ?? "") && (r.artworkUrl ?? "") === (o.artworkUrl ?? "") && (r.artworkData ?? "") === (o.artworkData ?? "") && (r.duration ?? 0) === (o.duration ?? 0) && !!e.playback?.isLivestream == !!t.playback?.isLivestream;
   }
 };
 const c = (a, e) => e in a ? a : globalThis, ve = [
@@ -693,18 +703,30 @@ const c = (a, e) => e in a ? a : globalThis, ve = [
     { type: "text", value: `">
     <div data-role="now-playing" class="now-playing">
       ` },
-    { type: "if", source: "!hideCover() && artworkSource()", run: (a) => !c(a, "hideCover").hideCover() && c(a, "artworkSource").artworkSource(), children: [
+    { type: "if", source: "showCover()", run: (a) => c(a, "showCover").showCover(), children: [
       { type: "text", value: `
         <div class="cover-shell">
-          <div class="backdrop">
-            <img src="` },
-      { type: "expr", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource() },
-      { type: "text", value: `" alt="Album Cover">
-          </div>
+          ` },
+      { type: "if", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource(), children: [
+        { type: "text", value: `
+            <div class="backdrop">
+              <img src="` },
+        { type: "expr", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource() },
+        { type: "text", value: `" alt="Album Cover">
+            </div>
+          ` }
+      ] },
+      { type: "text", value: `
           <div class="cover">
-            <img class="cover-image" src="` },
-      { type: "expr", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource() },
-      { type: "text", value: `" alt="Album Cover">
+            ` },
+      { type: "if", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource(), children: [
+        { type: "text", value: `
+              <img class="cover-image" src="` },
+        { type: "expr", source: "artworkSource()", run: (a) => c(a, "artworkSource").artworkSource() },
+        { type: "text", value: `" alt="Album Cover">
+            ` }
+      ] },
+      { type: "text", value: `
           </div>
         </div>
       ` }

@@ -3,7 +3,7 @@
   "name": "Playback Info",
   "description": "Display the currently playing media from the system.",
   "assets": [],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "widgets": [
     {
       "category": "media",

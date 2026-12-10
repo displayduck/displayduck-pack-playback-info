@@ -1,13 +1,17 @@
 {{#if showWidget()}}
   <div class="{{ playerClass() }}">
     <div data-role="now-playing" class="now-playing">
-      {{#if !hideCover() && artworkSource() }}
+      {{#if showCover()}}
         <div class="cover-shell">
-          <div class="backdrop">
-            <img src="{{ artworkSource() }}" alt="Album Cover">
-          </div>
+          {{#if artworkSource()}}
+            <div class="backdrop">
+              <img src="{{ artworkSource() }}" alt="Album Cover">
+            </div>
+          {{/if}}
           <div class="cover">
-            <img class="cover-image" src="{{ artworkSource() }}" alt="Album Cover">
+            {{#if artworkSource()}}
+              <img class="cover-image" src="{{ artworkSource() }}" alt="Album Cover">
+            {{/if}}
           </div>
         </div>
       {{/if}}

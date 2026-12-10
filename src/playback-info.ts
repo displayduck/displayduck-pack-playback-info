@@ -106,6 +106,11 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
     return this.booleanConfig('hideCover', false);
   }
 
+  // Reserve the cover's space for the whole track, also while its artwork is still missing.
+  public showCover(): boolean {
+    return !this.hideCover() && this.hasMetadata();
+  }
+
   public hasMetadata(): boolean {
     return Boolean(this.nowPlaying().metadata);
   }
@@ -223,6 +228,7 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
     }
     this.pendingInactiveMedia = null;
 
+    media = this.keepTrackArtwork(media);
     const nowPlayingKey = this.buildNowPlayingKey(media);
     const nowPlayingChanged = nowPlayingKey !== this.lastNowPlayingKey;
     if (nowPlayingChanged) {
@@ -368,9 +374,23 @@ export class DisplayDuckWidget extends Widget<PlaybackInfoConfig> {
       metadata.title ?? '',
       metadata.artist ?? '',
       metadata.album ?? '',
-      metadata.artworkUrl ?? '',
-      metadata.artworkData ?? '',
     ].join('|');
+  }
+
+  // Players often send an update without artwork mid-track; keep the cover of the same track instead of dropping it.
+  private keepTrackArtwork(media: SystemNowPlayingMedia): SystemNowPlayingMedia {
+    const next = media.metadata;
+    const previous = this.currentMedia.metadata;
+    if (!next || !previous || next.artworkData?.trim() || next.artworkUrl?.trim()) {
+      return media;
+    }
+    if (this.buildNowPlayingKey(media) !== this.buildNowPlayingKey(this.currentMedia)) {
+      return media;
+    }
+    return {
+      ...media,
+      metadata: { ...next, artworkData: previous.artworkData, artworkUrl: previous.artworkUrl },
+    };
   }
 
   private updatePlayerSize(width: number, height: number): void {
